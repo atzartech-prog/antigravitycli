@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity CLI - Serba Serbi & Tips Trik</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Ambient glowing backgrounds -->
+    <div class="glow-bg glow-primary"></div>
+    <div class="glow-bg glow-secondary"></div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <div class="logo-container">
+                        <svg class="logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M50 15 L80 35 L80 65 L50 85 L20 65 L20 35 Z" stroke="url(#logoGrad)" stroke-width="4" stroke-linejoin="round"/>
+                            <path d="M50 30 L67 40 L67 60 L50 70 L33 60 L33 40 Z" fill="url(#logoGradInner)" opacity="0.8"/>
+                            <circle cx="50" cy="50" r="6" fill="#fff" class="logo-core"/>
+                            <defs>
+                                <linearGradient id="logoGrad" x1="20" y1="15" x2="80" y2="85" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#00f2fe"/>
+                                    <stop offset="1" stop-color="#4facfe"/>
+                                </linearGradient>
+                                <linearGradient id="logoGradInner" x1="33" y1="30" x2="67" y2="70" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#7f00ff"/>
+                                    <stop offset="1" stop-color="#e100ff"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="brand-text">
+                        <span class="brand-title">Antigravity</span>
+                        <span class="brand-subtitle">CLI Companion</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-tab="dashboard">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                    Dashboard
+                </button>
+                <button class="nav-item" data-tab="terminal">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                    Interactive CLI TUI
+                </button>
+                <button class="nav-item" data-tab="commands">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    Commands Explorer
+                </button>
+                <button class="nav-item" data-tab="config">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    Settings Configurator
+                </button>
+                <button class="nav-item" data-tab="shortcuts">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2" ry="2"/><line x1="6" y1="8" x2="6" y2="8"/><line x1="10" y1="8" x2="10" y2="8"/><line x1="14" y1="8" x2="14" y2="8"/><line x1="18" y1="8" x2="18" y2="8"/><line x1="6" y1="12" x2="6" y2="12"/><line x1="10" y1="12" x2="10" y2="12"/><line x1="14" y1="12" x2="14" y2="12"/><line x1="18" y1="12" x2="18" y2="12"/><line x1="7" y1="16" x2="17" y2="16"/></svg>
+                    Keyboard Shortcuts
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="agent-version">
+                    <span class="badge badge-online">ONLINE</span>
+                    <span class="version-label">v2.0 Stable</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Navigation/Header Bar -->
+            <header class="content-header">
+                <div class="header-search">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" id="global-search" placeholder="Search commands, tips, or configuration keys...">
+                </div>
+                <div class="quick-status">
+                    <span class="status-indicator"></span>
+                    <span class="status-text">AGY Terminal Connected</span>
+                </div>
+            </header>
+
+            <!-- Tab Content: Dashboard -->
+            <div id="tab-dashboard" class="tab-pane active">
+                <section class="hero-section">
+                    <div class="hero-content">
+                        <span class="badge badge-accent">Interactive Guide</span>
+                        <h1 class="hero-title">Kuasai Google Antigravity CLI</h1>
+                        <p class="hero-description">
+                            Antigravity CLI (<code>agy</code>) adalah antarmuka berbasis terminal (TUI) yang ringan dan super cepat untuk berinteraksi langsung dengan agent cerdas Google. Temukan tips, trik, pintasan keyboard, dan konfigurasi canggih di sini.
+                        </p>
+                        <div class="hero-actions">
+                            <button class="btn btn-primary" onclick="switchTab('terminal')">
+                                Coba CLI Simulator
+                                <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </button>
+                            <button class="btn btn-secondary" onclick="switchTab('commands')">Lihat Daftar Command</button>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <!-- Futuristic animated graphics representing gravity / waves -->
+                        <div class="gravity-waves">
+                            <div class="wave wave-1"></div>
+                            <div class="wave wave-2"></div>
+                            <div class="wave wave-3"></div>
+                            <div class="gravity-core">agy</div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="dashboard-grid">
+                    <!-- Stat Card 1 -->
+                    <div class="stat-card">
+                        <div class="stat-icon icon-cyan">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value">30+</span>
+                            <span class="stat-label">TUI Commands Terpadu</span>
+                        </div>
+                    </div>
+                    <!-- Stat Card 2 -->
+                    <div class="stat-card">
+                        <div class="stat-icon icon-purple">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M21 16V8a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z"/><path d="M10 10l2 2 2-2"/></svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value">20+</span>
+                            <span class="stat-label">Setting Config Utama</span>
+                        </div>
+                    </div>
+                    <!-- Stat Card 3 -->
+                    <div class="stat-card">
+                        <div class="stat-icon icon-green">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value">Instant</span>
+                            <span class="stat-label">Tanya Cepat dengan /btw</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Featured Tips Section -->
+                <section class="section">
+                    <h2 class="section-title">Sorotan Tips & Trik Populer</h2>
+                    <div class="tips-grid">
+                        <div class="tip-card card-tilt">
+                            <div class="tip-header">
+                                <span class="tip-badge">Efisiensi</span>
+                                <span class="tip-icon">⚡</span>
+                            </div>
+                            <h3 class="tip-title">Ajukan Pertanyaan Cepat Tanpa Context Penuh</h3>
+                            <p class="tip-desc">Gunakan command <code>/btw &quot;pertanyaan anda&quot;</code> untuk menanyakan sesuatu secara cepat ke agent tanpa menyertakan semua riwayat chat atau memicu putaran berpikir penuh. Ini menghemat kuota token Anda!</p>
+                        </div>
+                        <div class="tip-card card-tilt">
+                            <div class="tip-header">
+                                <span class="tip-badge">Navigasi</span>
+                                <span class="tip-icon">⏳</span>
+                            </div>
+                            <h3 class="tip-title">Kembali ke Masa Lalu dengan Rewind</h3>
+                            <p class="tip-desc">Salah langkah atau kode Anda bermasalah setelah run terakhir? Ketik <code>/rewind</code> atau <code>/undo</code> untuk mengembalikan session history ke checkpoint sebelumnya dengan aman.</p>
+                        </div>
+                        <div class="tip-card card-tilt">
+                            <div class="tip-header">
+                                <span class="tip-badge">Keamanan</span>
+                                <span class="tip-icon">🛡️</span>
+                            </div>
+                            <h3 class="tip-title">Sandbox Terminal dan Workspace Terpercaya</h3>
+                            <p class="tip-desc">Konfigurasikan <code>enableTerminalSandbox</code> ke <code>true</code> di <code>settings.json</code> untuk memastikan semua perintah shell yang dijalankan oleh agent berjalan di lingkungan sandbox yang aman.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Tab Content: Terminal Simulator -->
+            <div id="tab-terminal" class="tab-pane">
+                <section class="section">
+                    <h2 class="section-title">Terminal TUI Simulator</h2>
+                    <p class="section-desc">Eksplorasi bagaimana rasanya menggunakan Antigravity CLI langsung di browser Anda. Masukkan perintah-perintah CLI (seperti <code>/help</code>, <code>/skills</code>, <code>/btw halo</code>, atau <code>/context</code>) di prompt interaktif di bawah.</p>
+                    
+                    <div class="terminal-wrapper">
+                        <div class="terminal-header">
+                            <div class="terminal-dots">
+                                <span class="dot dot-red"></span>
+                                <span class="dot dot-yellow"></span>
+                                <span class="dot dot-green"></span>
+                            </div>
+                            <div class="terminal-title">agy - Antigravity CLI Session</div>
+                            <div class="terminal-actions">
+                                <button class="term-action-btn" id="btn-clear-term" title="Clear Screen">Clear</button>
+                                <button class="term-action-btn" id="btn-toggle-fast" title="Toggle Fast typing mode">Fast Mode: OFF</button>
+                            </div>
+                        </div>
+                        <div class="terminal-body" id="terminal-output">
+                            <div class="terminal-line system-line">Google Antigravity (AGY) CLI [v2.0.0-stable]</div>
+                            <div class="terminal-line system-line">Ketik <span class="text-accent">/help</span> untuk melihat daftar command yang didukung. Tekan Esc untuk keluar menu.</div>
+                            <div class="terminal-line system-line">OAuth Authenticated successfully as developer@google.com.</div>
+                            <div class="terminal-line">&nbsp;</div>
+                        </div>
+                        <div class="terminal-input-line">
+                            <span class="prompt-symbol">agy &gt;</span>
+                            <input type="text" id="terminal-input" placeholder="Type /help, /skills, /context, /usage..." autofocus>
+                        </div>
+                    </div>
+
+                    <div class="terminal-quick-keys">
+                        <span class="quick-key-label">Coba perintah cepat:</span>
+                        <button class="key-pill" data-cmd="/help">/help</button>
+                        <button class="key-pill" data-cmd="/skills">/skills</button>
+                        <button class="key-pill" data-cmd="/context">/context</button>
+                        <button class="key-pill" data-cmd="/mcp">/mcp</button>
+                        <button class="key-pill" data-cmd="/usage">/usage</button>
+                        <button class="key-pill" data-cmd="/btw Kapan rilis v2?">/btw ...</button>
+                        <button class="key-pill" data-cmd="/diff">/diff</button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Tab Content: Commands Explorer -->
+            <div id="tab-commands" class="tab-pane">
+                <section class="section">
+                    <div class="section-header-row">
+                        <div>
+                            <h2 class="section-title">Commands Explorer</h2>
+                            <p class="section-desc">Telusuri seluruh command interaktif yang hanya tersedia di Antigravity CLI (<code>agy</code>). Klik pada salah satu command untuk menyalin atau melihat petunjuk detail.</p>
+                        </div>
+                        <div class="filter-controls">
+                            <button class="filter-btn active" data-filter="all">Semua</button>
+                            <button class="filter-btn" data-filter="workspace">Workspace</button>
+                            <button class="filter-btn" data-filter="control">Session Control</button>
+                            <button class="filter-btn" data-filter="info">Informasi</button>
+                        </div>
+                    </div>
+
+                    <div class="commands-grid" id="commands-list">
+                        <!-- Cards will be dynamically generated by JS -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- Tab Content: Settings Configurator -->
+            <div id="tab-config" class="tab-pane">
+                <section class="section">
+                    <h2 class="section-title">Visual Settings Configurator</h2>
+                    <p class="section-desc">Antigravity CLI dikonfigurasi melalui berkas <code>~/.gemini/antigravity-cli/settings.json</code>. Sesuaikan pilihan di bawah untuk menyusun file konfigurasi Anda secara visual secara real-time.</p>
+
+                    <div class="config-container">
+                        <div class="config-form">
+                            <!-- Field 1 -->
+                            <div class="form-group">
+                                <label class="form-label" for="cfg-allowNonWorkspaceAccess">
+                                    <span>allowNonWorkspaceAccess</span>
+                                    <span class="badge badge-type">boolean</span>
+                                </label>
+                                <p class="form-desc">Mengizinkan agent membaca atau menulis berkas di luar folder workspace aktif.</p>
+                                <div class="switch-container">
+                                    <input type="checkbox" id="cfg-allowNonWorkspaceAccess" class="ios-switch">
+                                    <span class="switch-slider"></span>
+                                </div>
+                            </div>
+
+                            <!-- Field 2 -->
+                            <div class="form-group">
+                                <label class="form-label" for="cfg-enableTerminalSandbox">
+                                    <span>enableTerminalSandbox</span>
+                                    <span class="badge badge-type">boolean</span>
+                                </label>
+                                <p class="form-desc">Menjalankan semua perintah terminal/shell di dalam sandbox restricted environment demi keamanan.</p>
+                                <div class="switch-container">
+                                    <input type="checkbox" id="cfg-enableTerminalSandbox" class="ios-switch" checked>
+                                    <span class="switch-slider"></span>
+                                </div>
+                            </div>
+
+                            <!-- Field 3 -->
+                            <div class="form-group">
+                                <label class="form-label" for="cfg-runningLightSpeed">
+                                    <span>runningLightSpeed</span>
+                                    <span class="badge badge-type">string</span>
+                                </label>
+                                <p class="form-desc">Kecepatan delay ketikan buatan untuk memvisualisasikan pikiran agent secara real-time.</p>
+                                <select id="cfg-runningLightSpeed" class="form-select">
+                                    <option value="off">off (Instan)</option>
+                                    <option value="fast">fast (Cepat)</option>
+                                    <option value="medium" selected>medium (Default)</option>
+                                    <option value="slow">slow (Lambat)</option>
+                                </select>
+                            </div>
+
+                            <!-- Field 4 -->
+                            <div class="form-group">
+                                <label class="form-label" for="cfg-toolPermission">
+                                    <span>toolPermission</span>
+                                    <span class="badge badge-type">string</span>
+                                </label>
+                                <p class="form-desc">Mode konfirmasi yang diperlukan sebelum agent diizinkan menjalankan tool/perintah.</p>
+                                <select id="cfg-toolPermission" class="form-select">
+                                    <option value="always-proceed">always-proceed (Otomatis)</option>
+                                    <option value="request-review" selected>request-review (Minta Izin)</option>
+                                    <option value="strict">strict (Sangat Ketat)</option>
+                                    <option value="proceed-in-sandbox">proceed-in-sandbox (Mulus di Sandbox)</option>
+                                </select>
+                            </div>
+
+                            <!-- Field 5 -->
+                            <div class="form-group">
+                                <label class="form-label" for="cfg-colorScheme">
+                                    <span>colorScheme</span>
+                                    <span class="badge badge-type">string</span>
+                                </label>
+                                <p class="form-desc">Skema warna antarmuka TUI.</p>
+                                <select id="cfg-colorScheme" class="form-select">
+                                    <option value="terminal" selected>terminal (Menyesuaikan terminal)</option>
+                                    <option value="dark">dark (Mode Gelap)</option>
+                                    <option value="light">light (Mode Terang)</option>
+                                </select>
+                            </div>
+
+                            <!-- Field 6 -->
+                            <div class="form-group">
+                                <label class="form-label" for="cfg-showTips">
+                                    <span>showTips</span>
+                                    <span class="badge badge-type">boolean</span>
+                                </label>
+                                <p class="form-desc">Menampilkan tips bermanfaat dan shortcut di bar bawah TUI.</p>
+                                <div class="switch-container">
+                                    <input type="checkbox" id="cfg-showTips" class="ios-switch" checked>
+                                    <span class="switch-slider"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Code Preview Side -->
+                        <div class="config-preview">
+                            <div class="preview-header">
+                                <span class="preview-title">~/.gemini/antigravity-cli/settings.json</span>
+                                <button class="btn btn-sm btn-accent" id="btn-copy-config">
+                                    Copy JSON
+                                </button>
+                            </div>
+                            <pre class="code-block"><code id="config-json-output"></code></pre>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Tab Content: Keyboard Shortcuts -->
+            <div id="tab-shortcuts" class="tab-pane">
+                <section class="section">
+                    <h2 class="section-title">Navigasi & Pintasan Keyboard</h2>
+                    <p class="section-desc">Gunakan shortcut di bawah ini di dalam sesi Antigravity CLI untuk navigasi yang lebih cepat dan efisien tanpa menyentuh mouse.</p>
+
+                    <div class="shortcuts-container">
+                        <div class="shortcut-row">
+                            <div class="shortcut-keys">
+                                <kbd>ESC</kbd>
+                            </div>
+                            <div class="shortcut-details">
+                                <h3 class="shortcut-title">Tutup Menu Aktif</h3>
+                                <p class="shortcut-desc">Menutup menu overlay yang sedang terbuka di layar terminal, seperti panel <code>/skills</code>, menu <code>/settings</code>, atau overlay bantuan.</p>
+                            </div>
+                        </div>
+
+                        <div class="shortcut-row">
+                            <div class="shortcut-keys">
+                                <kbd>Ctrl</kbd> <span class="key-plus">+</span> <kbd>D</kbd> &nbsp;kemudian&nbsp; <kbd>Ctrl</kbd> <span class="key-plus">+</span> <kbd>D</kbd>
+                            </div>
+                            <div class="shortcut-details">
+                                <h3 class="shortcut-title">Keluar dari Sesi CLI</h3>
+                                <p class="shortcut-desc">Menghentikan sesi interaktif dan menutup CLI secara aman. Alternatif: ketik <code>/exit</code> atau <code>/quit</code>.</p>
+                            </div>
+                        </div>
+
+                        <div class="shortcut-row">
+                            <div class="shortcut-keys">
+                                <kbd>▲</kbd> &nbsp;dan&nbsp; <kbd>▼</kbd>
+                            </div>
+                            <div class="shortcut-details">
+                                <h3 class="shortcut-title">Navigasi Riwayat Perintah</h3>
+                                <p class="shortcut-desc">Menjelajahi kembali perintah-perintah yang pernah Anda ketik sebelumnya dalam sesi aktif ini.</p>
+                            </div>
+                        </div>
+
+                        <div class="shortcut-row">
+                            <div class="shortcut-keys">
+                                <kbd>Enter</kbd>
+                            </div>
+                            <div class="shortcut-details">
+                                <h3 class="shortcut-title">Kirim Input / Konfirmasi OAuth</h3>
+                                <p class="shortcut-desc">Pada peluncuran pertama, menekan Enter akan membuka browser untuk login akun Google. Pada kondisi normal, ini berfungsi mengirim prompt ke agent.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast">Copied to clipboard!</div>
+
+    <script src="app.js"></script>
+</body>
+</html>
